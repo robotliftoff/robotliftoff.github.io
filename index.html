@@ -5,129 +5,384 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#f4ecdd">
+  <meta name="theme-color" content="#faf2df">
   <link rel="canonical" href="https://robotliftoff.github.io/">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <title>MABEL · Multi-Robot Collaboration</title>
-  <style>html[data-m2-opening]{background:#f4ecdd}html[data-m2-opening] body{margin:0}
-/* M2 Live opening. The master is 16:9. Scale the whole lockup together. */
-html[data-m2-opening] { overflow:hidden !important; overscroll-behavior:none }
-#m2-launch {
-  --w:min(100vw,177.77778vh,800px);
-  --w:min(100vw,177.77778dvh,800px);
-  position:fixed; inset:0; z-index:2147483647; width:100%; height:100%;
-  max-width:none; max-height:none; box-sizing:border-box; margin:0; padding:0;
-  background:linear-gradient(#f4ecdd,#e9dcc5); border:0; border-radius:0;
-  box-shadow:none; overflow:hidden; color-scheme:light; color:#49301d;
+  <title>LiftOff · Multi-Robot Collaboration</title>
+  <style>html[data-m2-opening]{background:#faf2df}html[data-m2-opening] body{margin:0}
+html[data-m2-opening]{overflow:hidden!important;overscroll-behavior:none}
+#m2-launch{
+  --w:min(100vw,160vh,800px);
+  --w:min(100vw,160dvh,800px);
+  --middle:48%;
+  position:fixed;inset:0;z-index:2147483647;width:100%;height:100%;
+  max-width:none;max-height:none;margin:0;padding:0;box-sizing:border-box;
+  background:radial-gradient(ellipse at 50% 38%,#fff8e65e,transparent 74%),
+    linear-gradient(170deg,#faf2df,#efe2c6);
+  border:0;border-radius:0;box-shadow:none;overflow:hidden;
+  color-scheme:light;color:#5e331c;text-align:center;letter-spacing:normal;
   font:500 14px/1.35 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
-  text-align:center; letter-spacing:normal; outline:none;
+  outline:none;
 }
-#m2-launch::backdrop { background:transparent; backdrop-filter:none }
-#m2-launch [hidden] { display:none!important }
-#m2-lockup {
-  position:absolute; top:50%; left:50%; width:var(--w); aspect-ratio:16/9;
-  transform:translate(-50%,-50%); pointer-events:none; user-select:none
+#m2-launch::backdrop{background:transparent;backdrop-filter:none}
+#m2-launch [hidden]{display:none!important}
+#m2-lockup{
+  position:absolute;top:var(--middle);left:50%;width:var(--w);aspect-ratio:760/370;
+  transform:translate(-50%,-50%);pointer-events:none;user-select:none
 }
-/* Only transparent margins were trimmed from the iOS master. */
-#m2-lockup img {
-  position:absolute; left:50%; top:50%; width:75.55556%; height:auto;
-  transform:translate(-50%,-50%); filter:drop-shadow(0 3px 4px #c87a3a30)
+#m2-lockup svg{display:block;width:100%;height:auto;overflow:visible}
+#m2-tagline{
+  position:absolute;left:50%;top:calc(50% + var(--w)*.092 + 7px);
+  font:650 clamp(9px,var(--w)*.025,12px)/1.2 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
+  color:#a54024;text-transform:uppercase;
+  width:max-content;white-space:nowrap;letter-spacing:clamp(1.5px,var(--w)*.0055,4.4px);
+  text-indent:clamp(1.5px,var(--w)*.0055,4.4px);opacity:0;
 }
-#m2-lockup svg {
-  position:absolute; top:50%; left:50%; width:67.71%; height:auto;
-  transform:translate(-50%,-50%); filter:drop-shadow(0 3px 4px #c87a3a30)
+#m2-actions{
+  position:absolute;left:0;width:100%;
+  top:min(calc(var(--middle) + var(--w)*.092 + 58px),calc(100% - 99px - env(safe-area-inset-bottom,0px)));
+  display:grid;justify-items:center;gap:9px
 }
-#m2-tagline {
-  position:absolute; top:calc(62.5% + 22px); left:50%; width:max-content; white-space:nowrap;
-  font-size:clamp(9px,var(--w) * .026,12px); font-weight:600; line-height:1.2;
-  letter-spacing:max(1.5px,var(--w) * .007); color:#fc9d3a;
-  transform:translate(-50%,calc(-50% + 6px)); opacity:0;
-}
-#m2-launch.lettered #m2-tagline {
-  transform:translate(-50%,-50%); opacity:.9;
-  transition:opacity .45s ease-out,transform .45s ease-out
-}
-#m2-launch.static #m2-tagline { transition:none }
-#m2-actions {
-  position:absolute; left:0; width:100%;
-  top:min(calc(50% + var(--w) * .0703125 + 66px),calc(100% - 88px - env(safe-area-inset-bottom,0px)));
-  display:grid; justify-items:center; gap:9px
-}
-#m2-launch :is(button,input) {
-  margin:0; border:1px solid #74441940; border-radius:24px; color:#593312;
-  background:#fffbf38c; padding:0 20px; height:42px; box-sizing:border-box;
+#m2-launch :is(button,input){
+  margin:0;border:1px solid #74441940;border-radius:24px;color:#593312;
+  background:#fffaf295;padding:0 20px;height:42px;box-sizing:border-box;
   font:600 14px/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
-  letter-spacing:0; cursor:pointer
+  letter-spacing:0;cursor:pointer;touch-action:manipulation
 }
-#m2-launch button:hover { background:#fffbf3 }
-#m2-launch :focus-visible { outline:2px solid #ad5614; outline-offset:3px }
-#m2-launch form { display:flex; float:none; margin:0; align-items:center; gap:7px }
-#m2-launch input { width:min(52vw,220px); font-size:16px; font-weight:400; cursor:text }
-#m2-launch form button { background:#653816; color:#fff8ea }
-#m2-launch #keyErr { font-size:13px; max-width:90vw }
-#m2-launch #keyErr:empty { display:none }
-#m2-pending { width:48px; height:2px; border-radius:3px; overflow:hidden; background:#bd671824 }
-#m2-pending::after {
-  display:block; content:""; height:100%; width:52%; background:#cc6c1c;
+#m2-launch button:hover{background:#fffbf3}
+#m2-launch :focus-visible{outline:2px solid #ad5614;outline-offset:3px}
+#m2-launch form{display:flex;float:none;margin:0;align-items:center;gap:7px}
+#m2-launch input{width:min(52vw,220px);font-size:16px;font-weight:400;cursor:text}
+#m2-launch form button{background:#74371e;color:#fff8ea}
+#m2-launch #keyErr{font-size:13px;max-width:90vw}
+#m2-launch #keyErr:empty{display:none}
+#m2-launch #m2-audio{
+  position:absolute;bottom:max(12px,env(safe-area-inset-bottom));right:max(16px,env(safe-area-inset-right));
+  display:flex;align-items:center;gap:8px;justify-content:center;height:44px;
+  color:#764630;font-size:12px;font-weight:550;padding:0 14px;border:0;background:none;
+  transition:background-color .24s;
+}
+#m2-launch #m2-audio:hover{background-color:#fffaf275}
+#m2-launch #m2-audio svg{flex:none}
+#m2-launch #m2-audio.playing svg{color:#bc371e}
+#m2-pending{width:48px;height:2px;border-radius:3px;overflow:hidden;background:#bd671824}
+#m2-pending::after{
+  display:block;content:"";height:100%;width:52%;background:#cc6c1c;
   animation:m2-wait 1.1s ease-in-out infinite alternate
 }
-@keyframes m2-wait { to { transform:translateX(94%) } }
-@media(max-height:430px){
-  #m2-launch { --w:min(92vw,135vh) }
-  #m2-lockup { top:43% }
-  #m2-actions { top:min(calc(43% + var(--w) * .0703125 + 50px),calc(100% - 73px)) }
+@keyframes m2-wait{to{transform:translateX(94%)}}
+@media(max-height:490px){
+  #m2-launch{--w:min(84vw,122vh);--middle:42%}
+  #m2-actions{top:min(calc(var(--middle) + var(--w) * .092 + 46px),calc(100% - 78px))}
+  #m2-launch #m2-audio{top:6px;right:max(6px,env(safe-area-inset-right));width:44px;padding:0}
+  #m2-audio span{position:absolute;height:1px;width:1px;clip-path:inset(100%);overflow:hidden}
 }
-@media(max-height:285px) {
-  #m2-lockup { top:27% }
-  #m2-launch { --w:78vh }
+@media(max-height:285px){
+  #m2-launch{--middle:27%;--w:72vh}
 }
-@media(prefers-reduced-motion:reduce) {
-  #m2-pending::after { animation:none; width:100% }
+@media(prefers-reduced-motion:reduce){
+  #m2-pending::after{animation:none;width:100%}
 }
 
   </style>
   <script defer src="assets/js/private.js"></script>
 </head>
 <body>
-  <noscript>Enable JavaScript to open MABEL · Multi-Robot Collaboration.</noscript>
+  <noscript>Enable JavaScript to open LiftOff · Multi-Robot Collaboration.</noscript>
   <script>
-// M2 Live, Splash.swift. The transparent master runs once, without relying on media autoplay.
-// Keep this node alive while the protected HTML, type and scene are prepared.
-(function(){
+// The two carriers and the load in M2 Live's icon become the outlines of LiftOff.
+// All coordinates in the scene are vector units. The letter outlines are Limelight.
+(function () {
   'use strict';
-  const root=document.documentElement;
-  root.setAttribute('data-m2-opening','');
-  const layer=document.createElement('dialog');
-  layer.id='m2-launch';
-  layer.setAttribute('aria-label','MABEL · Multi-Robot Collaboration');
-  layer.innerHTML=`
+  const root = document.documentElement;
+  root.setAttribute('data-m2-opening', '');
+  const layer = document.createElement('dialog');
+  layer.id = 'm2-launch';
+  layer.autofocus = true;
+  layer.setAttribute('aria-label','LiftOff · Multi-Robot Collaboration');
+  layer.innerHTML = `
     <div id="m2-lockup" aria-hidden="true">
-      <img alt="" fetchpriority="high" decoding="async">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="5.666666666666666 -1487 7394.013333333333 1531"><title>MABEL</title><g transform="scale(1,-1)" fill="#f59a42"><path transform="translate(0.000,0)" d="M14 35Q19 66 33.0 92.0Q47 118 53.5 131.0Q60 144 67 160L105 248L516 1479L958 625L1387 1479L1900 0H1363L1115 764L731 -36L327 684L187 247Q154 174 140.0 123.0Q126 72 117 44Q97 -19 51 -15Q32 -13 22.0 2.0Q12 17 14 35Z"/><path transform="translate(2004.920,0)" d="M427 178Q244 178 177 181L148 112Q135 83 124 51Q101 -11 60 -11Q41 -11 29.0 1.0Q17 13 17 26Q17 48 36 75Q66 117 95 185Q9 193 9.0 235.0Q9 277 58 277Q88 277 128 267L627 1479L1311 0H790L707 178ZM209 259Q305 251 381 251H674L424 790Z"/><path transform="translate(3441.840,0)" d="M177 1415Q447 1415 606.5 1415.0Q766 1415 800 1414Q948 1407 1009.0 1379.5Q1070 1352 1106 1318Q1183 1242 1183 1134Q1183 1027 1108 946Q1085 921 1055 903Q1218 873 1322 766Q1435 650 1435 483Q1435 313 1330 190Q1183 20 876 4Q798 0 722 0H177ZM833 923 884 917H900Q979 917 1037 975Q1099 1037 1099 1127Q1099 1237 1004 1296Q956 1326 908.5 1331.5Q861 1337 834 1339Q778 1343 687 1343V74H798Q968 74 1075 116Q1203 160 1278 258Q1349 351 1349.0 453.0Q1349 555 1319.0 625.0Q1289 695 1232 744Q1116 845 909 845L840 839Q808 839 793.0 852.0Q778 865 778 882Q778 923 833 923Z"/><path transform="translate(5026.760,0)" d="M1054 86Q1105 86 1105 46Q1105 28 1083.0 14.0Q1061 0 1007 0H160V1415Q554 1415 948 1415L1030 1418Q1105 1418 1105 1374Q1105 1357 1092.5 1342.5Q1080 1328 1064 1328Q1038 1328 1009 1334Q966 1343 891 1343H670V1038H852Q852 1038 975 1043Q997 1043 1012.5 1032.5Q1028 1022 1028 1003Q1028 961 972 961L929 962Q896 965 874 965H670V73H891Q965 73 996 79Q1033 86 1054 86Z"/><path transform="translate(6304.680,0)" d="M1034 91Q1087 91 1087 46Q1087 28 1065.5 14.0Q1044 0 989 0H177V1415H687V66H874Q937 66 982.5 78.5Q1028 91 1034 91Z"/></g></svg>
-      <div id="m2-tagline">MULTI-ROBOT COLLABORATION</div>
+      <svg viewBox="-380 -185 760 370" xmlns="http://www.w3.org/2000/svg">
+        <title>LiftOff</title>
+        <g id="m2-art"></g>
+      </svg>
+      <div id="m2-tagline">Multi-Robot Collaboration</div>
     </div>
     <div id="m2-actions">
       <div id="m2-pending" role="status" aria-label="Loading" hidden></div>
       <button id="m2-retry" type="button" hidden>Reload</button>
       <div id="keyErr" role="status"></div>
-    </div>`;
+    </div>
+    <button id="m2-audio" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+           stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 4 5.5 9H2.8v6h2.7l5.5 5z" fill="currentColor"/>
+        <path d="M15.5 8.3a5.1 5.1 0 0 1 0 7.4 M18.6 5.2a9.5 9.5 0 0 1 0 13.6"/>
+      </svg><span>Replay with sound</span>
+    </button>`;
   document.body.prepend(layer);
-  layer.oncancel=e=>e.preventDefault();
-  if(layer.showModal)layer.showModal();else layer.open=true;
-  const film=layer.querySelector('img'),mark=layer.querySelector('svg');
-  const retry=layer.querySelector('#m2-retry'),status=layer.querySelector('#keyErr');
-  const pending=layer.querySelector('#m2-pending');
-  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
-  const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
-  let settled,spelled,stall,loading,slow,opening=false;
+  layer.oncancel = e => e.preventDefault();
+  if (layer.showModal) layer.showModal(); else layer.open = true;
+  layer.focus({preventScroll:true});
+  const q = s => layer.querySelector(s);
+  const art = q('#m2-art'), audioButton = q('#m2-audio'), caption = q('#m2-tagline');
+  const retry = q('#m2-retry'), status = q('#keyErr'), pending = q('#m2-pending');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = x => Math.min(1, Math.max(0, x));
+  const mix = (a,b,t) => a+(b-a)*t;
+  function smooth(t) { t=clamp(t); return t*t*(3-2*t); }
+  // Unit step response. Both phase and envelope use seconds, independent of refresh rate.
+  function spring(t, hz, damping) {
+    if (t <= 0) return 0;
+    const a = t*hz*2*Math.PI, b = Math.sqrt(1-damping*damping);
+    return 1-Math.exp(-damping*a)*(Math.cos(b*a)+damping/b*Math.sin(b*a));
+  }
+
+  // One pair of paths per glyph. The second path is the recessed edge of the type.
+  const ns = 'http://www.w3.org/2000/svg';
+  const edge = document.createElementNS(ns,'g'), faces = document.createElementNS(ns,'g');
+  edge.setAttribute('fill','#662c1d');
+  edge.setAttribute('transform','translate(-2 3.6)');
+  art.append(edge,faces);
+  const amber=[255,149,0], ink=[21,24,32], cobalt=[55,111,180], sea=[43,157,153];
+  const enamel=[228,68,42];
+  const parts=[];
+  // Each guide point on the rectangle lies on its perimeter. Coincident points
+  // separate into the crossbars, feet and hooks as the load moves upward.
+  const stem = (x,y) => [clamp((x-173)/430), 1-clamp(y/1433)];
+  // Round the two mast feet with the same 1.5-unit radius as the app mark.
+  function mast(guide) {
+    return (x,y)=>{
+      if(y!==0)return guide(x,y);
+      if(x===177||x===173)return [0,.947];
+      if(x===687||x===603)return [1,.947];
+      if(x===432||x===388)return [.5,1];
+      return [x<400?0:1,1];
+    };
+  }
+  const oval = (cx,cy,rx,ry) => (x,y) => {
+    const a = Math.atan2((cy-y)/ry,(x-cx)/rx);
+    return [.5+.5*Math.cos(a),.5+.5*Math.sin(a)];
+  };
+  function outline(commands, origin, guide) {
+    const tokens = commands.match(/[MLQZ]|-?[\d.]+/g);
+    const coords = [], ops=[];
+    for (let j=0;j<tokens.length;) {
+      const cmd=tokens[j++]; ops.push(cmd);
+      for (let n=0;n<(cmd==='Q'?2:cmd==='Z'?0:1);n++) {
+        const x=+tokens[j++], y=+tokens[j++], [u,v]=guide(x,y);
+        coords.push({u,v, x:(origin+x-3533)*.077, y:56-y*.077, handle:cmd==='Q'&&!n});
+      }
+    }
+    if(guide.circular){
+      // Intersection of adjacent tangents gives a smooth quadratic circle.
+      for(let i=1;i<coords.length;i++) if(coords[i].handle){
+        const p=coords[i-1], r=coords[i+1];
+        const ax=p.u*2-1,ay=p.v*2-1,bx=r.u*2-1,by=r.v*2-1;
+        const k=.5/(1+ax*bx+ay*by);
+        coords[i].u=.5+(ax+bx)*k; coords[i].v=.5+(ay+by)*k;
+      }
+    }
+    return {ops,coords};
+  }
+  function part(glyph, origin, start, arc, source, color, guide, hole) {
+    const face=document.createElementNS(ns,'path'), back=face.cloneNode();
+    face.setAttribute('fill-rule','evenodd'); back.setAttribute('fill-rule','evenodd');
+    faces.append(face); edge.append(back);
+    const main=outline(glyph,origin,guide);
+    const counter=hole && outline(hole,origin,()=>[.55,.5]);
+    const xs=main.coords.map(p=>p.x);
+    const pivot=(Math.max(...xs)+Math.min(...xs))*.5;
+    parts.push({main,counter,start,arc,source,color,face,back,pivot});
+  }
+  const L='M1034 91 Q1087 91 1087 46 Q1087 28 1065.5 14 Q1044 0 989 0 L687 0 Q559.5 0 432 0 Q304.5 0 177 0 L177 1415 L687 1415 L687 66 L874 66 Q937 66 982.5 78.5 Q1028 91 1034 91 Z';
+  const dot='M164 1410 Q164 1473 228 1518 Q296 1566 372 1566 Q448 1566 489.5 1551 Q531 1536 560 1512 Q618 1463 618 1398 Q618 1333 552 1288 Q486 1243 383 1243 Q280 1243 222 1289 Q164 1335 164 1410 Z';
+  const I='M173 1068 L603 1068 L603 0 L173 0 Z';
+  const F='M821 991 L714 995 L603 995 L603 0 Q495.5 0 388 0 Q280.5 0 173 0 L174 995 L158 995 L63 991 Q4 991 4 1031.5 Q4 1072 58 1072 L177 1068 Q198 1249 338 1345 Q466 1433 673 1433 Q867 1433 940 1356 Q960 1335 960 1316 Q960 1272 915 1272 Q893 1272 872 1287 L836 1312 Q778 1355 711 1359 Q693 1360 673.5 1360 Q654 1360 637 1358 Q620 1356 603 1354 L603 1068 L690 1068 L824 1072 Q878 1072 878 1031.5 Q878 991 821 991 Z';
+  const T='M584 -19 Q192 -19 192 339 L191 995 L76 990 Q22 990 22 1031 Q22 1072 80 1072 L176 1068 L191 1068 L191 1223 L620 1415 L620 1068 L754 1068 L849 1072 Q908 1072 908 1030 Q908 1011 891.5 1000.5 Q875 990 854 990 L730 995 L620 995 L620 55 Q737 57 815 122 Q852 150 867.5 194 Q883 238 895.5 250.5 Q908 263 925 263 Q942 263 954 249.5 Q966 236 966 217.5 Q966 199 956 176.5 Q946 154 926 129 Q881 73 822 40 Q715 -19 584 -19 Z';
+  const O='M318 1231 Q528 1433 845 1433 Q1160 1433 1361 1234 Q1565 1032 1565 710 Q1565 389 1356 182 Q1225 54 1034 5 Q939 -19 813.5 -19 Q688 -19 556 32.5 Q424 84 325 180.5 Q226 277 167.5 414.5 Q109 552 109 714.5 Q109 877 164.5 1006.5 Q220 1136 318 1231 Z';
+  const bowl='M844 1360 Q789 1360 741 1352 L741 62 Q787 54 844 54 Q1111 54 1294 232 Q1485 417 1485 710 Q1485 989 1306 1174 Q1125 1360 844 1360 Z';
+  const circle=(...p)=>Object.assign(oval(...p),{circular:true});
+  function hook(x,y) {
+    if(y>=1200) return [x<=338?0:1,0];
+    return stem(x,y);
+  }
+  // The two masts draw the outside letters. Three sections of the orange beam
+  // spell “ift”. The blue carrier dots the i, the teal one opens into the O.
+  part(L,0,.62,37,'left',ink,mast((x,y)=>[x<=177?0:1,y>=1400?0:1]));
+  part(F,5095,.891,20,'right',ink,mast(hook));
+  part(F,5950,.912,55,'right',ink,mast(hook));
+  part(I,1034,.69,41,0,amber,(x,y)=>[x===173?0:1,y?0:1]);
+  part(F,1770,.75,36,1,amber,hook);
+  part(T,2600,.81,29,2,amber,(x,y)=>[x<=192?0:1,y>1200?0:y<350?1:1-y/1415]);
+  part(O,3485,.865,45,'sea',sea,circle(837,707,728,726),bowl);
+  part(dot,1034,.66,52,'blue',cobalt,circle(391,1405,227,162));
+
+  function iconBox(source,t) {
+    const right=source==='right'||source==='sea';
+    // A small difference in timing gives the load a sense of weight.
+    const s=t-(right ? .023 : 0);
+    const dip=smooth((s-.295)/.19), thrust=spring(s-.485,2.65,.56);
+    const crouch=19*dip-35*thrust;
+    const squeeze=(smooth((s-.335)/.15)-spring(s-.485,4,.47))*.14;
+    if (source==='blue'||source==='sea') {
+      const w=80*(1+squeeze*.70),h=80*(1-squeeze);
+      return [(right?95:-95)-w/2,-54+crouch-h/2,w,h];
+    }
+    if(source==='left'||source==='right'){
+      const y=-51+crouch;
+      return [(right?95:-95)-7.5,y,15,91-y];
+    }
+    const over=source===1?1.8:0;
+    return [-75+source*50-over,1+19*dip-49*thrust,50+2*over,60];
+  }
+  const round=x=>Math.round(x*100)/100;
+  function draw(t) {
+    const intro=1-.17*(1-spring(t,2.5,.52));
+    const rise=(1-spring(t,2.7,.54))*13;
+    const settle=Math.max(0,t-1.39);
+    const kick=.025*Math.exp(-8*settle)*Math.sin(25*settle);
+    art.setAttribute('transform',`translate(0 ${round(rise)}) scale(${intro+kick})`);
+    art.style.opacity=.12+.88*smooth(t/.14);
+    const shade=smooth((t-1.18)/.48);
+    edge.style.opacity=.86*shade;
+    for(const part of parts){
+      const {main,counter,start,arc,source,color,face,back,pivot}=part;
+      const dt=t-start, u=clamp(dt/.395), travel=smooth(u);
+      const block=iconBox(source,Math.min(t,start+.04));
+      const [left,top,w,h]=block;
+      const x0=left+w/2,y0=top+h/2;
+      const form=smooth((dt-.045)/.32);
+      const time=Math.max(0,dt-.395);
+      const rebound=Math.exp(-8.8*time)*Math.sin(23*time);
+      const flight=4*travel*(1-travel);
+      const bounce=(source==='blue'?18:10)*rebound;
+      const sx=1+.068*rebound+.06*flight;
+      const sy=1-.086*rebound+.09*flight;
+      // The right mast swings around the outer edge of the opening O.
+      const cx=mix(x0,pivot,travel)+(source==='right' ? 14 : 0)*flight;
+      const cy=mix(y0,0,travel)-arc*flight+bounce;
+      const rotation=flight*(pivot-x0)*.00073;
+      const cosine=Math.cos(rotation),sine=Math.sin(rotation);
+      const contour=(path,v)=>{
+        let d='',i=0;
+        for(const cmd of path.ops){
+          d+=cmd;
+          const n=cmd==='Q'?2:cmd==='Z'?0:1;
+          for(let k=0;k<n;k++){
+            const p=path.coords[i++];
+            const a=mix((p.u-.5)*w,p.x-pivot,v)*sx;
+            const b=mix((p.v-.5)*h,p.y,v)*sy;
+            d+=round(cx+a*cosine-b*sine)+' '+round(cy+a*sine+b*cosine)+' ';
+          }
+        }
+        return d;
+      };
+      let d=contour(main,form);
+      if(counter && form>.13)d+=contour(counter,form*smooth((form-.13)/.87));
+      face.setAttribute('d',d);
+      if(shade>0) back.setAttribute('d',d);
+      const tint=(color===sea||color===cobalt)?smooth((dt-.255)/.096):smooth((dt-.115)/.315);
+      face.setAttribute('fill','rgb('+color.map((c,i)=>Math.round(mix(c,enamel[i],tint))).join(',')+')');
+    }
+    const text=smooth((t-1.41)/.39);
+    caption.style.opacity=String(text);
+    caption.style.transform='translate(-50%, '+round(9*(1-text))+'px)';
+  }
+
+  // A stereo mallet, a short upward sweep and a last, longer bell. The same
+  // seconds that drive the seven landings place the accents in the audio buffer.
+  function score(context) {
+    const rate=24000, buffer=context.createBuffer(2,Math.ceil(2.34*rate),rate);
+    const l=buffer.getChannelData(0),r=buffer.getChannelData(1),tau=2*Math.PI;
+    function note(at,hz,level,life,pan=0,bend=0,metal=.14){
+      let phase=0;
+      const attack=1/(.006*rate), fall=-5.8/(life*rate);
+      const left=level*Math.sqrt(.5-pan*.5),right=level*Math.sqrt(.5+pan*.5);
+      for(let i=0,j=Math.round(at*rate);i<rate*life && j<l.length;i++,j++){
+        phase+=tau*hz/rate*(1+bend*Math.exp(-i/(rate*.039)));
+        const env=Math.min(1,i*attack)*Math.exp(i*fall);
+        const a=env*(Math.sin(phase)+env*metal*(Math.sin(phase*2.007)+.42*Math.sin(phase*3.99)));
+        l[j]+=a*left;r[j]+=a*right;
+      }
+    }
+    note(.015,392,.14,.40,-.13,-.24);
+    note(.08,523.25,.105,.36,.15,-.18);
+    note(.42,220,.19,.245,0,.46,.42);
+    note(.524,784,.068,.34,0,-.62,.05);
+    // A filtered air sound follows the shared jump from left to right.
+    let seed=41, low=0, high=0;
+    for(let i=0;i<rate*.56;i++){
+      const u=i/(rate*.56), j=i+Math.round(.48*rate);
+      seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+      high+=(seed/2147483648-1-high)*(.075+.23*u);
+      low+=(high-low)*(.025+.07*u);
+      const air=(high-low)*.045*Math.sin(Math.PI*u)**2;
+      l[j]+=air*(1-u*.62);r[j]+=air*(.38+u*.62);
+    }
+    // The rolled chord resolves as the last f comes down.
+    [523.25,659.25,783.99,880,1046.50,1318.51,1567.98].forEach((hz,i)=>{
+      note([.62,.69,.75,.81,.865,.92,.99][i]+.37,hz,i===6 ? .107 : .092,i===6 ? .72 : .36,(i-3)*.14,-.023);
+    });
+    note(1.383,261.63,.163,.88,0,-.035);
+    note(1.395,523.25,.118,.895,-.12);
+    note(1.406,659.25,.074,.82,.15);
+    note(1.421,1046.50,.069,.79,.2);
+    note(1.533,2093,.023,.61,-.22);
+    return buffer;
+  }
+  let context,buffer,source,muted=false,voice=0;
+  try{muted=localStorage.getItem('liftoff-quiet')==='yes';}catch{}
+  function quiet(value){
+    muted=value;
+    try{localStorage.setItem('liftoff-quiet',value?'yes':'no');}catch{}
+  }
+  const buttonLabel=q('#m2-audio span');
+  const audioState=active=>{
+    audioButton.classList.toggle('playing',active);
+    buttonLabel.textContent=active?'Mute':reduced.matches?'Play sound':'Replay with sound';
+  };
+  function silence(){
+    if(source){source.onended=null;source.stop();source=null;}
+    audioState(false);
+  }
+  async function sound(explicit,offset=0) {
+    if(muted && !explicit)return;
+    const token=++voice,at=performance.now();
+    try {
+      if(!context)context=new (window.AudioContext||window.webkitAudioContext)();
+      if(context.state!=='running'){
+        if(explicit)await context.resume();
+        else {
+          // Browsers that require a user gesture can keep resume pending.
+          // Never start the intro late on the first unrelated tap.
+          await Promise.race([context.resume(),new Promise(resolve=>setTimeout(resolve,85))]);
+        }
+      }
+      if(!layer.isConnected || muted || token!==voice || context.state!=='running')return;
+      silence();
+      buffer ||= score(context);
+      const elapsed=(performance.now()-at)/1000;
+      if(elapsed>.35)return;
+      source=context.createBufferSource();
+      source.buffer=buffer;
+      source.connect(context.destination);
+      source.onended=()=>{source=null;audioState(false);};
+      source.start(0,offset+elapsed);audioState(true);
+    } catch {audioState(false);}
+  }
+
+  let settled,spelled,loading,slow,opening=false,raf,startTime;
+  let pass,complete;
   const letters=new Promise(resolve=>spelled=resolve);
   const wordmark=new Promise(resolve=>settled=resolve);
+  const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
   retry.onclick=()=>location.reload();
   function waiting(busy){
     clearTimeout(loading);clearTimeout(slow);
     pending.hidden=retry.hidden=true;
     if(busy){
-      loading=setTimeout(()=>pending.hidden=false,2900);
+      loading=setTimeout(()=>pending.hidden=false,2850);
       slow=setTimeout(()=>{retry.hidden=false;status.textContent='Still loading.'},15000);
     }
   }
@@ -135,51 +390,72 @@ html[data-m2-opening] { overflow:hidden !important; overscroll-behavior:none }
     waiting(false);
     retry.hidden=false;status.textContent=message||'Unable to load the page. Please try again.';
   }
-  function still(){
-    clearTimeout(stall);
-    layer.classList.add('static','lettered');
-    film.hidden=true;mark.removeAttribute('hidden');
-    spelled();settled();
+  function finish(){
+    layer.classList.add('lettered');
+    spelled();settled();complete();
   }
-  mark.setAttribute('hidden','');
-  if(reduced.matches)still();
-  else {
-    // A fresh URL restarts the single pass on a warm reload, using the HTTP cache.
-    stall=setTimeout(still,3200);
-    film.onerror=still;
-    film.onload=()=>{
-      URL.revokeObjectURL(film.src);
-      if(film.hidden)return;
-      clearTimeout(stall);
-      setTimeout(()=>layer.classList.add('lettered'),1250);
-      // Don't let GPU setup stall the face-to-letters morph on a warm launch.
-      setTimeout(spelled,1500);
-      setTimeout(settled,1900);
-    };
-    fetch('assets/mabel-reveal-v4.webp',{priority:'high'}).then(r=>{
-      if(!r.ok)throw Error('Animation unavailable');
-      return r.blob()
-    }).then(data=>{if(!film.hidden)film.src=URL.createObjectURL(data)}).catch(still);
+  function play(explicit=false){
+    cancelAnimationFrame(raf);
+    complete?.();
+    pass=new Promise(resolve=>complete=resolve);
+    layer.classList.remove('lettered','settled');
+    if(reduced.matches){
+      draw(2.12);finish();
+      if(explicit)sound(true);
+      return;
+    }
+    draw(0);
+    sound(explicit);
+    startTime=performance.now();
+    function animate(now){
+      const t=Math.max(0,(now-startTime)/1000);
+      if(t<1.93 || !layer.classList.contains('settled'))draw(Math.min(t,2.12));
+      if(t>=1.93)layer.classList.add('settled');
+      if(t>=1.54)layer.classList.add('lettered');
+      if(t>=1.84)spelled();
+      if(t>=2.12)finish();
+      else raf=requestAnimationFrame(animate);
+    }
+    raf=requestAnimationFrame(animate);
   }
+  audioButton.onclick=()=>{
+    if(source){quiet(true);silence();return;}
+    quiet(false);
+    play(true);
+  };
+  // A cold visit may be silent until the first gesture. In that case give the
+  // unlock button just the resolving chord, without delaying the form.
+  layer.addEventListener('click',e=>{
+    if(e.target.id==='keyToggle' && !buffer && !reduced.matches)sound(true,1.38);
+  });
+  reduced.addEventListener('change',()=>{
+    if(reduced.matches){cancelAnimationFrame(raf);silence();draw(2.12);finish();}
+    audioState(!!source);
+  });
   async function ready(){
     if(opening)return;
     opening=true;
-    // Wait for the finished frame, font layout and the wordmark hold.
     await frame();
     await Promise.all([wordmark,document.fonts.ready]);
     await frame();
+    // A requested replay can start while the 3D scene is preparing.
+    let active;
+    do {active=pass;await active;} while (active!==pass);
+    audioButton.disabled=true;
     waiting(false);
-    if(!reduced.matches&&layer.animate){
-      const exit=layer.animate([{opacity:1},{opacity:0}],{duration:350,easing:'ease-in-out',fill:'forwards'});
+    if(!reduced.matches && layer.animate){
+      const exit=layer.animate([{opacity:1},{opacity:0}],{duration:320,easing:'ease-in-out',fill:'forwards'});
       await exit.finished.catch(()=>{});
     }
-    film.onerror=null;
+    cancelAnimationFrame(raf);
+    voice++;silence();
+    if(context)context.close().catch(()=>{});
     layer.close?.();layer.remove();
     root.removeAttribute('data-m2-opening');
     delete window.M2Launch;
   }
   window.M2Launch={ready,waiting,failed,letters,wordmark};
-  waiting(true);
+  waiting(true);audioState(false);play();
 })();
 
   </script>
