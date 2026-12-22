@@ -520,7 +520,7 @@ html[data-m2-opening]{overflow:hidden!important;overscroll-behavior:none}
     let bundle;
     function prepare(){
       if(!bundle){
-        bundle=Promise.all([readMedia(base+'page.enc'),readMedia(base+'boot.js.enc')]);
+        bundle=Promise.all([readMedia(base+'inline-39c2c6fa-page.enc'),readMedia(base+'inline-39c2c6fa-boot.js.enc')]);
         bundle.catch(()=>{});
       }
       return bundle;
